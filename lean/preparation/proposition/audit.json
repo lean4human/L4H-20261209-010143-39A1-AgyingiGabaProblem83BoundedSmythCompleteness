@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both bounded and unbounded carrier metrics are included.",
+      "clause": "ambient-space",
+      "conclusion": "The following equivalences hold for each q-hyperconvex space with this specialization order.",
+      "definitions": "A finite nonnegative real distance defines the order by its zero relation.",
+      "dependencies": "The distance and order conventions are those of §2 in the paper.",
+      "hypotheses": "Triangle and nonnegativity are explicit. Reflexivity yields zero diagonal and antisymmetry yields T₀ separation.",
+      "nonvacuity": "The one-point space with zero distance satisfies the axioms and all the convergence clauses.",
+      "quantifiers": "The target ranges over a carrier, a partial order and a directed distance with the listed properties.",
+      "scope_and_credit": "The ambient domain follows §2 and the possibly unbounded scope of Problem 8.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family still requires a point of the ambient space, as specified in §2.",
+      "clause": "double-balls",
+      "conclusion": "The target requires one point belonging to every double ball in the family.",
+      "definitions": "The two distance inequalities express membership in the forward and reverse closed balls.",
+      "dependencies": "This axiom is §2 equation (1) and gives bounded ambient suprema and finite copowers.",
+      "hypotheses": "For each ordered pair the distance from the first center to the second is bounded by the first forward plus the second reverse radius.",
+      "nonvacuity": "Radii all equal to zero are allowed whenever the compatibility inequalities hold.",
+      "quantifiers": "Range triples represent any indexed family of centers and radii, including repeated centers.",
+      "scope_and_credit": "This is Agyingi and Gaba's finite-radius q-hyperconvexity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant sequences are covered, and the ambient space may have no global least point.",
+      "clause": "increasing-sequences",
+      "conclusion": "The sequence has an ambient supremum and converges to that point. This is the common predicate in the equivalences.",
+      "definitions": "Symmetric convergence requires both oriented distances to the ambient least upper bound to tend to zero.",
+      "dependencies": "Monotonicity uses the zero-distance order and symmetric convergence uses the max of the two distances.",
+      "hypotheses": "One finite real bound controls all ordered pairs in the whole range.",
+      "nonvacuity": "Every point yields a constant bounded monotone sequence with itself as supremum.",
+      "quantifiers": "For every natural-number sequence there is a convergence assertion under monotonicity and boundedness.",
+      "scope_and_credit": "This is condition (i) of Theorem 6.5 with the boundedness restriction requested in Problem 8.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices with no countable cofinal subset are covered by the quantification over directed preorders.",
+      "clause": "bounded-smyth",
+      "conclusion": "There exists a point of the space with symmetric convergence of the net.",
+      "definitions": "Left K-Cauchy uses the forward distance from the earlier to the later index for all comparable late indices.",
+      "dependencies": "Section 2 supplies the Smyth and left K-Cauchy definitions. The pinned proof uses reverse-gap extraction and double balls.",
+      "hypotheses": "The entire range has finite diameter and the net satisfies the forward tail condition.",
+      "nonvacuity": "Constant nets and bounded increasing sequences satisfy the Cauchy premise on their directed index sets.",
+      "quantifiers": "The net indices range over nonempty directed preorders at an independent universe level.",
+      "scope_and_credit": "This is condition (ii) with bounded range, as requested by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset can be a singleton or have no countable cofinal subset.",
+      "clause": "directed-convergence",
+      "conclusion": "The net converges symmetrically to an ambient least upper bound of the subset.",
+      "definitions": "The inclusion from the subtype is the net indexed by the subset itself.",
+      "dependencies": "The induced order on the subtype makes the inclusion a monotone left K-Cauchy net.",
+      "hypotheses": "Every pair in the subset has an upper bound there, and all ordered distances have a common finite bound.",
+      "nonvacuity": "Each singleton is directed, bounded and has its member as supremum and limit.",
+      "quantifiers": "The predicate quantifies over all nonempty bounded subsets directed in the specialization order.",
+      "scope_and_credit": "This gives the bounded directed-set clause (iii) of Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cofinal tail above a member a lies in the interval from a to the original supremum s.",
+      "clause": "preservation-directed",
+      "conclusion": "The image of the original supremum is the least upper bound of the image subset.",
+      "definitions": "IsLUB states an ambient least upper bound. Set image computes the image of the original subset.",
+      "dependencies": "The cofinal tail is bounded by d(s,a) and monotonicity makes its image cofinal in the full image.",
+      "hypotheses": "An ambient supremum must exist. The directed subset may have unbounded diameter.",
+      "nonvacuity": "Singletons have existing suprema, and cofinal tails allow preservation even for unbounded subsets.",
+      "quantifiers": "The clause covers every nonexpansive self-map and every nonempty directed subset with an ambient supremum.",
+      "scope_and_credit": "This extends condition (iv) to all existing ambient directed suprema as the source requests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise covers constant sequences and in general forces the range into the interval from the first term to the supremum.",
+      "clause": "preservation-sequences",
+      "conclusion": "The map sends the ambient least upper bound of the sequence to the ambient least upper bound of its image sequence.",
+      "definitions": "The set image of the range is exactly the range of the mapped sequence.",
+      "dependencies": "Nonexpansiveness implies monotonicity in the zero-distance order, so images are increasing.",
+      "hypotheses": "Monotonicity and the existence of the original ambient supremum are explicit premises.",
+      "nonvacuity": "The finite distance from the supremum to the first term bounds all ordered pair distances in this interval.",
+      "quantifiers": "The statement applies to every increasing natural sequence with an ambient supremum and every nonexpansive self-map.",
+      "scope_and_credit": "The existing-supremum formulation naturally extends condition (v) of Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unbounded initial portions are allowed. An eventual forward-Cauchy bound and the Yoneda test at the limit give a bounded tail.",
+      "clause": "yoneda",
+      "conclusion": "The image limit is a Yoneda limit of the image net. Bounded and unrestricted preservation each have an equivalence with clause (i).",
+      "definitions": "For each test point the two tolerance conditions identify the infimum of the extended-real tail suprema with the finite distance from the limit.",
+      "dependencies": "Section 2 defines Yoneda continuity for left K-Cauchy nets. The proof transfers convergence from a bounded tail.",
+      "hypotheses": "A Yoneda limit is assumed for the original net. The unrestricted clause has no bound on the whole range.",
+      "nonvacuity": "Constant nets have Yoneda limits and the bounded-net predicate still includes all directed index types.",
+      "quantifiers": "The map, directed preorder, left K-Cauchy net and its Yoneda limit are universally quantified.",
+      "scope_and_credit": "This represents condition (vi) of Theorem 6.5 and the proved equivalent bounded form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the ambient space is bounded, taking its least point as start recovers the source theorem's global least fixed point.",
+      "clause": "iteration",
+      "conclusion": "One point is the ambient orbit supremum, symmetric orbit limit and least fixed point above the start.",
+      "definitions": "The full natural orbit includes the start. IsLeast asserts fixed-point membership, the lower constraint and leastness in the fixed-point set above the start.",
+      "dependencies": "Monotonicity makes the orbit increasing. The shifted orbit identifies the limit as fixed, and induction bounds it by every fixed point above the start.",
+      "hypotheses": "The start lies below its image and the full orbit has finite diameter.",
+      "nonvacuity": "The identity map at any point gives a bounded orbit with the start as its least fixed point above that start.",
+      "quantifiers": "Under the common equivalent property, the statement quantifies over every nonexpansive self-map and every qualifying start.",
+      "scope_and_credit": "The bounded-orbit and start assumptions formulate the final iteration conclusion of Theorem 6.5 for the possibly unbounded setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c22a51a0b46468cb82fde50786ebf283f5d6a8421515478a6537c7193b746d64",
+  "repository": "lean4human/L4H-20261209-010143-39A1-AgyingiGabaProblem83BoundedSmythCompleteness",
+  "reviewer_operation": "site-review-lp7CcK8JIe1LldyAg9LGkCxbdkYgGB8zC0W5W4-a5SA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All six numbered conditions and the final iteration consequence of Theorem 6.5 are anchored in the frozen manuscript and Lean. Problem 8.3 explicitly restricts (i)–(iii) to bounded objects. Clauses (iv) and (v) retain every existing ambient supremum. For (vi) a left K-Cauchy net with a Yoneda limit has a bounded tail, which gives the unrestricted result and the equivalent bounded form. Choosing the least point in the bounded ambient case recovers the paper's iteration theorem. The pinned TrureTuring proof and wrapper compile against the exact target.",
+  "source_digest": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3",
+  "target_id": "proposition"
+}

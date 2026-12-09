@@ -24,6 +24,30 @@
           "value": "这一等价性将有界左 K-柯西网的收敛与非扩张映射保持已有有向上确界联系起来，适用于整体可能无界的空间。它还刻画了从不大于自身像的点出发的有界非扩张轨道的极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The double-ball axiom covers the empty family. Directed subsets are nonempty, and every bounded orbit indexed by the naturals contains the starting point.",
+        "correspondence": {
+          "conclusion": "The six conditions are equivalent, bounded Yoneda preservation is equivalent as well, and the orbit supremum is a symmetric limit and least fixed point above the start.",
+          "correspondence": "The frozen text and Lean definitions implement each of the numbered conditions. In a bounded space the choice of its least point recovers the source iteration consequence.",
+          "definitions": "The zero-order, finite nonnegative distance, symmetric distance, double balls, directed preorders, left K-Cauchy nets and the Yoneda tail formula follow §2.",
+          "hypotheses": "The ambient space is a q-hyperconvex T₀-quasi-metric space. Bounded range applies to the three convergence clauses and to the orbit. The iteration start lies below its image.",
+          "reviewer": "site-review-lp7CcK8JIe1LldyAg9LGkCxbdkYgGB8zC0W5W4-a5SA",
+          "scope": "Problem 8.3 asks to formulate the possibly unbounded analogue of Theorem 6.5. Its six source conditions and fixed-point conclusion are all represented. The two formulations of Yoneda preservation are proved equivalent. Collins Amburo Agyingi and Yaé Ulrich Gaba posed the problem and proved the bounded ambient theorem. ElonSG's TrureTuring PR #39017 records the subsequent Lean proof.",
+          "source_statement": "Agyingi and Gaba, arXiv:2611.32417v2, §8 Problem 8.3, printed p. 18, extending §6 Theorem 6.5, printed pp. 14–15."
+        },
+        "dependencies": "Source §2 fixes the conventions. Theorem 3.1 and Proposition 3.3 supply bounded joins and copowers. The fixed Lean implementation reconstructs these from the double-ball axiom and imports Mathlib.",
+        "domains": "Possibly unbounded spaces with a finite real distance and their nonempty directed preorders. The Lean carrier and index universes vary independently.",
+        "evidence": {
+          "audit_sha256": "93642e6dad980404ddaeb887ddd64a5af3fb15f1bdb6926b1e67551ed275778e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c22a51a0b46468cb82fde50786ebf283f5d6a8421515478a6537c7193b746d64"
+        },
+        "nonvacuity": "Singleton spaces realize all premises. The source gives the q-hyperconvex directed real line as an unbounded example.",
+        "preparer": "site-publication-bffd7fccc71412d47f4524e517a0c5e6dda9833e",
+        "reviewer": "site-review-lp7CcK8JIe1LldyAg9LGkCxbdkYgGB8zC0W5W4-a5SA",
+        "source_sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3",
+        "target_digest": "1762c8e3b518c77390277ed1e6fa3b61e965f14d788701cbe44b37fff7fcd11c"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "bffd7fccc71412d47f4524e517a0c5e6dda9833e",
         "sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1762c8e3b518c77390277ed1e6fa3b61e965f14d788701cbe44b37fff7fcd11c"
     }
   }
