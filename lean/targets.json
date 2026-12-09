@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010143-39A1-AgyingiGabaProblem83BoundedSmythCompleteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Formulate and prove the analogue of Theorem 6.5 for a possibly unbounded $q$-hyperconvex $T_0$-quasi-metric space $(X,d)$. Establish the equivalence of the following conditions.\n\n1. Every bounded increasing sequence converges in $d^s$ to its supremum in $X$.\n2. Every bounded left $K$-Cauchy net converges in $d^s$.\n3. Every nonempty bounded directed subset converges as a net indexed by itself in $d^s$ to its supremum in $X$.\n4. Every nonexpansive self-map preserves each existing supremum in $X$ of a nonempty directed subset.\n5. Every nonexpansive self-map preserves each existing supremum in $X$ of an increasing sequence.\n6. Every nonexpansive self-map preserves Yoneda limits of left $K$-Cauchy nets. The condition restricted to bounded nets is equivalent as well.\n\nUnder these equivalent conditions, let $T:X\\to X$ be nonexpansive and let $a\\in X$ satisfy $a\\le T(a)$. If $\\{T^n(a):n\\in\\mathbb N\\}$ is bounded, prove that $T^n(a)$ converges in $d^s$ to the supremum of the orbit in $X$. This supremum is the least fixed point of $T$ among the points above $a$.",
+          "title": "Agyingi–Gaba Problem 8.3 on bounded Smyth completeness and nonexpansive iteration",
+          "value": "The equivalence relates bounded left K-Cauchy convergence to preservation of existing directed suprema on a space that may be unbounded. It also identifies the limit of a bounded nonexpansive orbit from a point below its image."
+        },
+        "zh": {
+          "statement": "表述并证明定理 6.5 在整体可以无界的 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 中的对应结论。证明以下条件等价。\n\n1. 每个有界递增序列都在 $d^s$ 下收敛到它在 $X$ 中的上确界。\n2. 每个有界左 $K$-柯西网都在 $d^s$ 下收敛。\n3. 每个非空有界有向子集，以自身为指标看作网，都在 $d^s$ 下收敛到它在 $X$ 中的上确界。\n4. 每个非扩张自映射都保持非空有向子集在 $X$ 中已有的上确界。\n5. 每个非扩张自映射都保持递增序列在 $X$ 中已有的上确界。\n6. 每个非扩张自映射都保持左 $K$-柯西网的 Yoneda 极限。只要求保持有界网的 Yoneda 极限也与上述条件等价。\n\n在这些等价条件下，令 $T:X\\to X$ 为非扩张自映射，取满足 $a\\le T(a)$ 的 $a\\in X$。若轨道 $\\{T^n(a):n\\in\\mathbb N\\}$ 有界，证明 $T^n(a)$ 在 $d^s$ 下收敛到该轨道在 $X$ 中的上确界。这个上确界是 $a$ 以上的最小不动点。",
+          "title": "Agyingi–Gaba 问题 8.3：有界 Smyth 完备性与非扩张迭代",
+          "value": "这一等价性将有界左 K-柯西网的收敛与非扩张映射保持已有有向上确界联系起来，适用于整体可能无界的空间。它还刻画了从不大于自身像的点出发的有界非扩张轨道的极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "§8, Problem 8.3, printed p. 18. It asks to formulate and prove the analogue of Theorem 6.5 with (i)–(iii) restricted to bounded sequences and sets.",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba pose Problem 8.3 and prove the bounded ambient theorem in Theorem 6.5. ElonSG’s TrureTuring development (PR #39017) proves the possibly unbounded formulation, including ordinary Yoneda continuity and its bounded-net equivalent. The problem dossier records the argument and the repository blueprint points to the Lean proof.",
+        "revision": "bffd7fccc71412d47f4524e517a0c5e6dda9833e",
+        "sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3"
+      },
+      "state": "preparing",
+      "target_digest": "1762c8e3b518c77390277ed1e6fa3b61e965f14d788701cbe44b37fff7fcd11c"
+    }
+  }
 }
