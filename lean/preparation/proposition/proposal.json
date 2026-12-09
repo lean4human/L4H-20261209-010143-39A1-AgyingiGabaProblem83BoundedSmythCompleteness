@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The distance $d$ is finite and nonnegative, has zero diagonal, satisfies the triangle inequality",
+      "id": "ambient-space",
+      "lean_fragment": "zero_iff : ∀ x y, d x y = 0 ↔ x ≤ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for any family of centres $x_i$ and finite radii $r_i,s_i\\ge0$",
+      "id": "double-balls",
+      "lean_fragment": "∃ z, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Every bounded increasing sequence converges in $d^s$ to its supremum in $X$.",
+      "id": "increasing-sequences",
+      "lean_fragment": "(Q.SeqConvergence ↔ Q.BoundedSmyth.{u, v})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Every bounded left $K$-Cauchy net converges in $d^s$.",
+      "id": "bounded-smyth",
+      "lean_fragment": "Q.Bounded (range x) → Q.LeftKCauchy x → ∃ s, Q.SymmConverges x s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Every nonempty bounded directed subset converges as a net indexed by itself in $d^s$ to its supremum in $X$.",
+      "id": "directed-convergence",
+      "lean_fragment": "∃ s, IsLUB S s ∧ Q.SymmConverges (Subtype.val : S → X) s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. Every nonexpansive self-map preserves each existing supremum in $X$ of a nonempty directed subset.",
+      "id": "preservation-directed",
+      "lean_fragment": "∀ s, IsLUB S s → IsLUB (f '' S) (f s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5. Every nonexpansive self-map preserves each existing supremum in $X$ of an increasing sequence.",
+      "id": "preservation-sequences",
+      "lean_fragment": "∀ s, IsLUB (range x) s → IsLUB (f '' range x) (f s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6. Every nonexpansive self-map preserves Yoneda limits of left $K$-Cauchy nets. The condition restricted to bounded nets is equivalent as well.",
+      "id": "yoneda",
+      "lean_fragment": "(Q.SeqConvergence ↔ Q.BoundedYonedaContinuous.{u, v}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This supremum is the least fixed point of $T$ among the points above $a$.",
+      "id": "iteration",
+      "lean_fragment": "Q.SymmConverges (fun n : ℕ => f^[n] a) s ∧ IsLeast {z | a ≤ z ∧ f z = z} s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bffd7fccc71412d47f4524e517a0c5e6dda9833e",
+  "reading": {
+    "en": {
+      "contribution": "The theorem connects these forms of bounded convergence to preservation of existing ambient suprema and Yoneda limits, and identifies the limit of any bounded nonexpansive orbit from a start below its image.",
+      "credit": "Problem 8.3 asks to formulate the possibly unbounded analogue of Theorem 6.5. Its six source conditions and fixed-point conclusion are all represented. The two formulations of Yoneda preservation are proved equivalent. Collins Amburo Agyingi and Yaé Ulrich Gaba posed the problem and proved the bounded ambient theorem. ElonSG's TrureTuring PR #39017 records the subsequent Lean proof.",
+      "motivation": "The directed real line in §8 illustrates why the convergence conditions need bounded sequences, nets and sets when the ambient space may be unbounded.",
+      "statement": "Formulate and prove the analogue of Theorem 6.5 for a possibly unbounded $q$-hyperconvex $T_0$-quasi-metric space $(X,d)$. Establish the equivalence of the following conditions.\n\n1. Every bounded increasing sequence converges in $d^s$ to its supremum in $X$.\n2. Every bounded left $K$-Cauchy net converges in $d^s$.\n3. Every nonempty bounded directed subset converges as a net indexed by itself in $d^s$ to its supremum in $X$.\n4. Every nonexpansive self-map preserves each existing supremum in $X$ of a nonempty directed subset.\n5. Every nonexpansive self-map preserves each existing supremum in $X$ of an increasing sequence.\n6. Every nonexpansive self-map preserves Yoneda limits of left $K$-Cauchy nets. The condition restricted to bounded nets is equivalent as well.\n\nUnder these equivalent conditions, let $T:X\\to X$ be nonexpansive and let $a\\in X$ satisfy $a\\le T(a)$. If $\\{T^n(a):n\\in\\mathbb N\\}$ is bounded, prove that $T^n(a)$ converges in $d^s$ to the supremum of the orbit in $X$. This supremum is the least fixed point of $T$ among the points above $a$.",
+      "title": "Agyingi–Gaba Problem 8.3 on bounded Smyth completeness and nonexpansive iteration"
+    },
+    "zh": {
+      "contribution": "定理将有界序列、网及有向集的收敛与非扩张映射保持已有上确界和 Yoneda 极限相联系，并给出有界迭代轨道的最小不动点。",
+      "credit": "Collins Amburo Agyingi 与 Yaé Ulrich Gaba 在 arXiv:2611.32417v2 第 8 节提出问题 8.3，并在定理 6.5 证明整体有界的情形。ElonSG 在 TrureTuring PR #39017 形式化了整体可能无界的对应结论。",
+      "motivation": "第 8 节的有向实线例子说明，在整体可能无界的空间中，需要为前三项收敛性质明确有界性条件。",
+      "statement": "表述并证明定理 6.5 在整体可以无界的 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 中的对应结论。证明以下条件等价。\n\n1. 每个有界递增序列都在 $d^s$ 下收敛到它在 $X$ 中的上确界。\n2. 每个有界左 $K$-柯西网都在 $d^s$ 下收敛。\n3. 每个非空有界有向子集，以自身为指标看作网，都在 $d^s$ 下收敛到它在 $X$ 中的上确界。\n4. 每个非扩张自映射都保持非空有向子集在 $X$ 中已有的上确界。\n5. 每个非扩张自映射都保持递增序列在 $X$ 中已有的上确界。\n6. 每个非扩张自映射都保持左 $K$-柯西网的 Yoneda 极限。只要求保持有界网的 Yoneda 极限也与上述条件等价。\n\n在这些等价条件下，令 $T:X\\to X$ 为非扩张自映射，取满足 $a\\le T(a)$ 的 $a\\in X$。若轨道 $\\{T^n(a):n\\in\\mathbb N\\}$ 有界，证明 $T^n(a)$ 在 $d^s$ 下收敛到该轨道在 $X$ 中的上确界。这个上确界是 $a$ 以上的最小不动点。",
+      "title": "Agyingi–Gaba 问题 8.3：有界 Smyth 完备性与非扩张迭代"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010143-39A1-AgyingiGabaProblem83BoundedSmythCompleteness",
+  "review_scope": {
+    "boundary_cases": "The double-ball axiom covers the empty family. Directed subsets are nonempty, and every bounded orbit indexed by the naturals contains the starting point.",
+    "correspondence": {
+      "conclusion": "The six conditions are equivalent, bounded Yoneda preservation is equivalent as well, and the orbit supremum is a symmetric limit and least fixed point above the start.",
+      "correspondence": "The frozen text and Lean definitions implement each of the numbered conditions. In a bounded space the choice of its least point recovers the source iteration consequence.",
+      "definitions": "The zero-order, finite nonnegative distance, symmetric distance, double balls, directed preorders, left K-Cauchy nets and the Yoneda tail formula follow §2.",
+      "hypotheses": "The ambient space is a q-hyperconvex T₀-quasi-metric space. Bounded range applies to the three convergence clauses and to the orbit. The iteration start lies below its image.",
+      "reviewer": "site-review-lp7CcK8JIe1LldyAg9LGkCxbdkYgGB8zC0W5W4-a5SA",
+      "scope": "Problem 8.3 asks to formulate the possibly unbounded analogue of Theorem 6.5. Its six source conditions and fixed-point conclusion are all represented. The two formulations of Yoneda preservation are proved equivalent. Collins Amburo Agyingi and Yaé Ulrich Gaba posed the problem and proved the bounded ambient theorem. ElonSG's TrureTuring PR #39017 records the subsequent Lean proof.",
+      "source_statement": "Agyingi and Gaba, arXiv:2611.32417v2, §8 Problem 8.3, printed p. 18, extending §6 Theorem 6.5, printed pp. 14–15."
+    },
+    "dependencies": "Source §2 fixes the conventions. Theorem 3.1 and Proposition 3.3 supply bounded joins and copowers. The fixed Lean implementation reconstructs these from the double-ball axiom and imports Mathlib.",
+    "domains": "Possibly unbounded spaces with a finite real distance and their nonempty directed preorders. The Lean carrier and index universes vary independently.",
+    "nonvacuity": "Singleton spaces realize all premises. The source gives the q-hyperconvex directed real line as an unbounded example.",
+    "preparer": "site-publication-bffd7fccc71412d47f4524e517a0c5e6dda9833e",
+    "reviewer": "site-review-lp7CcK8JIe1LldyAg9LGkCxbdkYgGB8zC0W5W4-a5SA",
+    "source_sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3",
+    "target_digest": "1762c8e3b518c77390277ed1e6fa3b61e965f14d788701cbe44b37fff7fcd11c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "§8, Problem 8.3, printed p. 18. It asks to formulate and prove the analogue of Theorem 6.5 with (i)–(iii) restricted to bounded sequences and sets.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba pose Problem 8.3 and prove the bounded ambient theorem in Theorem 6.5. ElonSG’s TrureTuring development (PR #39017) proves the possibly unbounded formulation, including ordinary Yoneda continuity and its bounded-net equivalent. The problem dossier records the argument and the repository blueprint points to the Lean proof.",
+    "revision": "bffd7fccc71412d47f4524e517a0c5e6dda9833e",
+    "sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3"
+  },
+  "source_digest": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3",
+  "sources": {
+    "README.md": {
+      "sha256": "dd59a50cb0423dbe6ec3141e33ce226629db537d7ed473097b8157819ddc06c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Order.Bounds.Basic\nimport Mathlib.Order.Directed\nimport Mathlib.Logic.Function.Iterate\n\n/- The definitions follow TrureTuring (Apache-2.0), AgyingiGaba83.lean\n   at 780a0667dd08f5c8c192a3aac162200c3af08b9a. -/\n\nopen Set\n\nuniverse u v\n\n/-- The order is the specialization order of the finite directed distance. -/\nstructure AgyingiGabaProblem83.Space (X : Type u) [PartialOrder X] where\n  d : X → X → ℝ\n  nonneg : ∀ x y, 0 ≤ d x y\n  triangle : ∀ x y z, d x z ≤ d x y + d y z\n  zero_iff : ∀ x y, d x y = 0 ↔ x ≤ y\n  hyperconvex : ∀ (S : Set (X × ℝ × ℝ)),\n    (∀ p ∈ S, 0 ≤ p.2.1 ∧ 0 ≤ p.2.2) →\n    (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n    ∃ z, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2\n\nvariable {X : Type u} [PartialOrder X] (Q : AgyingiGabaProblem83.Space X)\n\ndef AgyingiGabaProblem83.Space.Bounded (S : Set X) : Prop :=\n  ∃ R : ℝ, ∀ x ∈ S, ∀ y ∈ S, Q.d x y ≤ R\n\ndef AgyingiGabaProblem83.Space.Nonexpansive (f : X → X) : Prop :=\n  ∀ x y, Q.d (f x) (f y) ≤ Q.d x y\n\nvariable {I : Type v} [Preorder I]\n\ndef AgyingiGabaProblem83.Space.LeftKCauchy (x : I → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ a, ∀ i, a ≤ i → ∀ j, i ≤ j → Q.d (x i) (x j) < ε\n\ndef AgyingiGabaProblem83.Space.SymmConverges (x : I → X) (s : X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ a, ∀ i, a ≤ i → Q.d (x i) s < ε ∧ Q.d s (x i) < ε\n\n/-- The two tail inequalities express equality with the tail limsup, allowing\nunbounded initial segments. -/\ndef AgyingiGabaProblem83.Space.YonedaLimit (x : I → X) (s : X) : Prop :=\n  ∀ y ε, 0 < ε →\n    (∃ a, ∀ i, a ≤ i → Q.d (x i) y ≤ Q.d s y + ε) ∧\n    (∀ a, ∃ i, a ≤ i ∧ Q.d s y ≤ Q.d (x i) y + ε)\n\ndef AgyingiGabaProblem83.Space.SeqConvergence : Prop :=\n  ∀ x : ℕ → X, Monotone x → Q.Bounded (range x) →\n    ∃ s, IsLUB (range x) s ∧ Q.SymmConverges x s\n\ndef AgyingiGabaProblem83.Space.BoundedSmyth : Prop :=\n  ∀ (I : Type v) [Preorder I] [Nonempty I] [IsDirectedOrder I] (x : I → X),\n    Q.Bounded (range x) → Q.LeftKCauchy x → ∃ s, Q.SymmConverges x s\n\ndef AgyingiGabaProblem83.Space.DirectedConvergence : Prop :=\n  ∀ S : Set X, S.Nonempty → DirectedOn (· ≤ ·) S → Q.Bounded S →\n    ∃ s, IsLUB S s ∧ Q.SymmConverges (Subtype.val : S → X) s\n\ndef AgyingiGabaProblem83.Space.PreservesDirected : Prop :=\n  ∀ f, Q.Nonexpansive f → ∀ S : Set X, S.Nonempty → DirectedOn (· ≤ ·) S →\n    ∀ s, IsLUB S s → IsLUB (f '' S) (f s)\n\ndef AgyingiGabaProblem83.Space.PreservesSeq : Prop :=\n  ∀ f, Q.Nonexpansive f → ∀ x : ℕ → X, Monotone x →\n    ∀ s, IsLUB (range x) s → IsLUB (f '' range x) (f s)\n\ndef AgyingiGabaProblem83.Space.YonedaContinuous : Prop :=\n  ∀ f, Q.Nonexpansive f →\n    ∀ (I : Type v) [Preorder I] [Nonempty I] [IsDirectedOrder I] (x : I → X),\n      Q.LeftKCauchy x → ∀ s, Q.YonedaLimit x s → Q.YonedaLimit (f ∘ x) (f s)\n\ndef AgyingiGabaProblem83.Space.BoundedYonedaContinuous : Prop :=\n  ∀ f, Q.Nonexpansive f →\n    ∀ (I : Type v) [Preorder I] [Nonempty I] [IsDirectedOrder I] (x : I → X),\n      Q.Bounded (range x) → Q.LeftKCauchy x → ∀ s,\n        Q.YonedaLimit x s → Q.YonedaLimit (f ∘ x) (f s)\n\n/-- Agyingi–Gaba Problem 8.3, arXiv:2611.32417v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {X : Type u} [PartialOrder X] (Q : AgyingiGabaProblem83.Space X),\n    (Q.SeqConvergence ↔ Q.BoundedSmyth.{u, v}) ∧\n    (Q.SeqConvergence ↔ Q.DirectedConvergence) ∧\n    (Q.SeqConvergence ↔ Q.PreservesDirected) ∧\n    (Q.SeqConvergence ↔ Q.PreservesSeq) ∧\n    (Q.SeqConvergence ↔ Q.BoundedYonedaContinuous.{u, v}) ∧\n    (Q.SeqConvergence ↔ Q.YonedaContinuous.{u, v}) ∧\n    (Q.SeqConvergence → ∀ f, Q.Nonexpansive f → ∀ a, a ≤ f a →\n      Q.Bounded (range fun n : ℕ => f^[n] a) →\n      ∃ s, IsLUB (range fun n : ℕ => f^[n] a) s ∧\n        Q.SymmConverges (fun n : ℕ => f^[n] a) s ∧ IsLeast {z | a ≤ z ∧ f z = z} s)\n",
+    "state": "preparing",
+    "target_digest": "1762c8e3b518c77390277ed1e6fa3b61e965f14d788701cbe44b37fff7fcd11c"
+  },
+  "target_id": "proposition"
+}
